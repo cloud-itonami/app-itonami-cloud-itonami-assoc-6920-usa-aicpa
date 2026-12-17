@@ -8,9 +8,27 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace initiatePeerReview {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,23 +41,11 @@ export namespace initiatePeerReview {
       nullable: false;
       type: 'boolean';
     };
-    entityId: {
-      displayName: 'EntityId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    findingsCount: {
-      displayName: 'FindingsCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -47,32 +53,32 @@ export namespace initiatePeerReview {
       nullable: false;
       type: 'string';
     };
-    isCompleted: {
-      displayName: 'IsCompleted';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    reviewCode: {
-      displayName: 'ReviewCode';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    reviewEndDate: {
-      displayName: 'ReviewEndDate';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    reviewStartDate: {
-      displayName: 'ReviewStartDate';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
-    reviewType: {
-      displayName: 'ReviewType';
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -92,30 +98,32 @@ export namespace initiatePeerReview {
   };
 
   /**
-   * Creates a new PeerReviewRecord for a member firm and sets the review start date and type.
+   * Confirm ASSOC-6920-USA-AICPA scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly entityId: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
-
-    readonly findingsCount?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewCode: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewEndDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewStartDate: ActionParam.PrimitiveType<'timestamp'>;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly reviewType: ActionParam.PrimitiveType<'string'>;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +133,70 @@ export namespace initiatePeerReview {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new PeerReviewRecord for a member firm and sets the review start date and type.
+     * Confirm ASSOC-6920-USA-AICPA scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: initiatePeerReview.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<initiatePeerReview.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a new PeerReviewRecord for a member firm and sets the review start date and type.
+ * Confirm ASSOC-6920-USA-AICPA scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} [findingsCount]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
- * @param {ActionParam.PrimitiveType<"string">} reviewCode
- * @param {ActionParam.PrimitiveType<"timestamp">} [reviewEndDate]
- * @param {ActionParam.PrimitiveType<"timestamp">} reviewStartDate
- * @param {ActionParam.PrimitiveType<"string">} reviewType
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface initiatePeerReview extends ActionDefinition<initiatePeerReview.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'initiatePeerReview';
-    description: 'Creates a new PeerReviewRecord for a member firm and sets the review start date and type.';
-    displayName: 'Initiate Peer Review';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ASSOC-6920-USA-AICPA scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      PeerReviewRecord: {
+      Assoc6920UsaAicpaSchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: initiatePeerReview.ParamsDefinition;
-    rid: 'ri.action.initiate-peer-review';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'initiate-peer-review';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: initiatePeerReview.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'initiatePeerReview';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'initiate-peer-review';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const initiatePeerReview: initiatePeerReview = {
-  apiName: 'initiatePeerReview',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'initiate-peer-review',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };
